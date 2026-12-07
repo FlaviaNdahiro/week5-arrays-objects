@@ -123,3 +123,74 @@ console.log(originalStudent);
 
 console.log("\nReference Student:");
 console.log(referenceStudent);
+
+
+
+// 9. Shallow Copy
+
+const shallowOriginal = {
+  name: "Flavia",
+  course: "Computer Networking",
+  score: 85,
+};
+
+const shallowCopy = { ...shallowOriginal };
+
+// Update the copied object
+shallowCopy.score = 95;
+
+console.log("\nShallow Copy - Original:");
+console.log(shallowOriginal);
+
+console.log("\nShallow Copy - Updated Copy:");
+console.log(shallowCopy);
+
+
+// 10. Deep Copy
+
+const deepOriginal = {
+  name: "Flavia",
+  course: "Computer Networking",
+  address: {
+    city: "Kigali",
+    country: "Rwanda",
+  },
+};
+
+// Create a deep copy
+const deepCopy = structuredClone(deepOriginal);
+
+// Update the nested object in the copy
+deepCopy.address.city = "Huye";
+
+console.log("\nDeep Copy - Original:");
+console.log(deepOriginal);
+
+console.log("\nDeep Copy - Updated Copy:");
+console.log(deepCopy);
+
+
+// 11. Immutable Score Update
+
+const scoreStudent = {
+  name: "Flavia",
+  course: "Computer Networking",
+  score: 85,
+};
+
+// Create a new object with an updated score
+function updateScore(student, newScore) {
+  return {
+    ...student,
+    score: newScore,
+  };
+}
+
+const updatedStudent = updateScore(scoreStudent, 95);
+
+console.log("\nOriginal Student:");
+console.log(scoreStudent);
+
+console.log("\nUpdated Student:");
+console.log(updatedStudent);
+
