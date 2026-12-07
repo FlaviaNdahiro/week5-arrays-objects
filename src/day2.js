@@ -199,3 +199,13 @@ console.log(scoreStudent);
 console.log("\nUpdated Student:");
 console.log(updatedStudent);
 
+
+// Test updateScore with different scores
+const secondUpdatedStudent = updateScore(scoreStudent, 100);
+
+console.log("\nSecond Score Update:");
+console.log(secondUpdatedStudent);
+
+// Confirm the original object remains unchanged
+console.log("\nOriginal Score After Updates:");
+console.log(scoreStudent.score);
