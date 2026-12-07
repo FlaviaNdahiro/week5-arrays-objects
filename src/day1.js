@@ -168,3 +168,25 @@ console.log(discountedProducts);
 
 console.log("Original Product Prices");
 console.log(products.map((product) => product.price));
+
+
+
+ // DAY 1 CHALLENGE: Search products by name
+function searchProducts(query) {
+  return products.filter((product) => {
+    return product.name.toLowerCase().includes(query.toLowerCase());
+  });
+}
+
+// Test the search function
+console.log("CHALLENGE: Search Products");
+
+console.log("Search for rice:");
+console.log(searchProducts("rice"));
+
+console.log("Search for bea:");
+console.log(searchProducts("bea"));
+
+console.log("Search for xyz:");
+console.log(searchProducts("xyz"));
+
