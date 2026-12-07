@@ -60,3 +60,53 @@ const productFive = products.find((product) => {
 });
 
 console.log(productFive);
+
+
+
+ // QUESTION 6: Find the index of Beans using findIndex()
+
+
+console.log("QUESTION 6: Index of Beans");
+const beansIndex = products.findIndex((product) => {
+  return product.name === "Beans";
+});
+console.log(beansIndex);
+
+// QUESTION 7: Check if any product costs more than 1000 using some()
+
+
+console.log("QUESTION 7: Any Product Above 1000");
+const hasExpensiveProduct = products.some((product) => {
+  return product.price > 1000;
+});
+console.log(hasExpensiveProduct);
+
+// QUESTION 8: Check if all products have a rating above 3 using every()
+
+
+console.log("QUESTION 8: All Products Rated Above 3");
+const allRatedAboveThree = products.every((product) => {
+  return product.rating > 3;
+});
+console.log(allRatedAboveThree);
+
+// QUESTION 9: Calculate the total value of all products using reduce()
+
+
+console.log("QUESTION 9: Total Market Value");
+const totalMarketValue = products.reduce((total, product) => {
+  return total + product.price * product.stock;
+}, 0);
+console.log(totalMarketValue);
+
+// QUESTION 10: Calculate the average product rating using reduce()
+
+
+console.log("QUESTION 10: Average Product Rating");
+const totalRating = products.reduce((total, product) => {
+  return total + product.rating;
+}, 0);
+const averageRating = totalRating / products.length;
+console.log(averageRating.toFixed(2));
+
+
