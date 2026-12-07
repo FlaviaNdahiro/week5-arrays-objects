@@ -110,3 +110,61 @@ const averageRating = totalRating / products.length;
 console.log(averageRating.toFixed(2));
 
 
+
+
+// QUESTION 11: Find the most expensive product using reduce()
+console.log("QUESTION 11: Most Expensive Product");
+const mostExpensive = products.reduce((mostExpensive, product) => {
+  return product.price > mostExpensive.price ? product : mostExpensive;
+});
+console.log(mostExpensive);
+
+// QUESTION 12: Sort products by price from lowest to highest
+console.log("QUESTION 12: Products Sorted by Price");
+const sortedByPrice = [...products].sort((a, b) => {
+  return a.price - b.price;
+});
+console.log(sortedByPrice);
+
+// QUESTION 13: Group products by category
+console.log("QUESTION 13: Products Grouped by Category");
+const groupedProducts = products.reduce((groups, product) => {
+  if (!groups[product.category]) {
+    groups[product.category] = [];
+  }
+
+  groups[product.category].push(product);
+  return groups;
+}, {});
+console.log(groupedProducts);
+
+// QUESTION 14: Get names of available products costing less than 500
+// Use filter() and map() together
+
+
+console.log("QUESTION 14: Available Products Below 500");
+const affordableProducts = products
+  .filter((product) => product.stock > 0 && product.price < 500)
+  .map((product) => product.name);
+
+console.log(affordableProducts);
+
+// QUESTION 15: Apply a 10% discount without changing original products
+
+
+
+console.log("QUESTION 15: Products With 10% Discount");
+const discountedProducts = products.map((product) => {
+  return {
+    ...product,
+    price: product.price * 0.9,
+  };
+});
+
+console.log(discountedProducts);
+
+// Confirm that the original product prices remain unchanged
+
+
+console.log("Original Product Prices");
+console.log(products.map((product) => product.price));
