@@ -125,26 +125,31 @@ console.log("\nReference Student:");
 console.log(referenceStudent);
 
 
-
 // 9. Shallow Copy
 
 const shallowOriginal = {
   name: "Flavia",
   course: "Computer Networking",
   score: 85,
+  address: {
+    city: "Kigali",
+    country: "Rwanda",
+  },
 };
 
 const shallowCopy = { ...shallowOriginal };
 
-// Update the copied object
+// Update a top-level property in the copied object
 shallowCopy.score = 95;
+
+// Update a nested property in the copied object
+shallowCopy.address.city = "Huye";
 
 console.log("\nShallow Copy - Original:");
 console.log(shallowOriginal);
 
 console.log("\nShallow Copy - Updated Copy:");
 console.log(shallowCopy);
-
 
 // 10. Deep Copy
 
